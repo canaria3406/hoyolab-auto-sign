@@ -10,7 +10,7 @@
 </p>
 
 hoyolab自動簽到script，每月約可自動領取60石，堪比蚊子腿。\
-支援 原神、崩壞：星穹鐵道、崩壞3rd、未定事件簿、絕區零。支援多帳號。
+支援 原神、崩壞：星穹鐵道、崩壞3rd、未定事件簿、絕區零、星布谷地。支援多帳號。
 
 ## 特色
 * **輕巧** - 僅需少量的設定即可運作，程式碼僅90行
@@ -39,6 +39,7 @@ const profiles = [
     honkai_3: false,
     tears_of_themis: false,
     zenless_zone_zero: false,
+    petit_planet: false,
     accountName: "你的名字"
   }
 ];
@@ -86,7 +87,12 @@ const profiles = [
    是否要進行 **絕區零** 的自動簽到。若要進行自動簽到則為true，若不要請填入false，或刪除此行。\
    若您沒有遊玩**絕區零**，或帳號未綁定uid，請填寫false，或刪除此行。
 
-7. **accountName** - 請輸入你的暱稱
+7. **petit_planet**
+
+   是否要進行 **星布谷地** 的自動簽到。若要進行自動簽到則為true，若不要請填入false，或刪除此行。\
+   若您沒有遊玩**星布谷地**，或帳號未綁定uid，請填寫false，或刪除此行。
+
+8. **accountName** - 請輸入你的暱稱
 
    請輸入你的Hoyolab暱稱或遊戲內暱稱，供通知使用。
 
@@ -207,4 +213,5 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 2023-05-12 更新 getToken 函式[#2](https://github.com/canaria3406/hoyolab-auto-sign/pull/2)\
 2023-05-12 新增 Telegram 版本[#3](https://github.com/canaria3406/hoyolab-auto-sign/pull/3)\
 2023-05-13 支援多帳號[#4](https://github.com/canaria3406/hoyolab-auto-sign/pull/4)\
-2024-07-10 新增 絕區零 支援
+2024-07-10 新增 絕區零、未定事件簿 支援\
+2026-12-05 新增 星布谷地 支援

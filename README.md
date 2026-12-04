@@ -10,7 +10,7 @@
 </p>
 
 A lightweight, secure, and free script that automatically collect HoYoLAB daily check in rewards.\
-Supports Genshin Impact, Honkai Impact 3rd, and Honkai: Star Rail, Tears of Themis, Zenless Zone Zero. Support multiple accounts.
+Supports Genshin Impact, Honkai Impact 3rd, and Honkai: Star Rail, Tears of Themis, Zenless Zone Zero, Petit Planet. Support multiple accounts.
 
 ## Features
 * **Lightweight** - The script only requires minimal configuration and is only 90 lines of code.
@@ -40,6 +40,7 @@ const profiles = [
     honkai_3: false,
     tears_of_themis: false,
     zenless_zone_zero: false,
+    petit_planet: false,
     accountName: "YOUR NICKNAME"
   }
 ];
@@ -94,7 +95,13 @@ const profiles = [
    If you want, set it to true. If not, please set it to false, or delete this line.\
    If you do not play Zenless Zone Zero, or your account is not bound to an uid, please set it to false, or delete this line.
 
-7. **accountName** - Please enter your customized nickname.
+7. **petit_planet**
+
+   Whether to enable auto check in for Petit Planet.\
+   If you want, set it to true. If not, please set it to false, or delete this line.\
+   If you do not play Petit Planet, or your account is not bound to an uid, please set it to false, or delete this line. 
+
+8. **accountName** - Please enter your customized nickname.
 
    Please enter your customized HoYoLAB or in-game nickname here.
 
@@ -216,4 +223,5 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 2023-05-12 Update get token process[#2](https://github.com/canaria3406/hoyolab-auto-sign/pull/2).\
 2023-05-12 Add Telegram notify support[#3](https://github.com/canaria3406/hoyolab-auto-sign/pull/3).\
 2023-05-13 Support multiple HoYoLAB accounts[#4](https://github.com/canaria3406/hoyolab-auto-sign/pull/4)\
-2024-07-10 Add support for Zenless Zone Zero.
+2024-07-10 Add support for Zenless Zone Zero, and Tears of Themis.\
+2026-12-05 Add support for Petit Planet.

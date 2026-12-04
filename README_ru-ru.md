@@ -10,7 +10,7 @@
 </p>
 
 Легковесный, безопасный и бесплатный скрипт, который автоматически собирает ежедневные награды HoYoLAB.\
-Поддерживает Genshin Impact, Honkai Impact 3rd, Honkai: Star Rail, Tears of Themis и Zenless Zone Zero. Поддерживает нескольких учетных записей.
+Поддерживает Genshin Impact, Honkai Impact 3rd, Honkai: Star Rail, Tears of Themis, Zenless Zone Zero и Petit Planet. Поддерживает нескольких учетных записей.
 
 ## Преимущества
 
@@ -42,6 +42,7 @@ const profiles = [
     honkai_3: false,
     tears_of_themis: false,
     zenless_zone_zero: false,
+    petit_planet: false,
     accountName: "ВАШ НИК"
   }
 ];
@@ -94,7 +95,13 @@ const profiles = [
    Если вы хотите включить, установите для него значение true. Если нет, установите для него значение false.\
    Если вы не играете в Zenless Zone Zero или ваша учетная запись не привязана к uid, установите для него значение false.
 
-7. **accountName** - Введите свой индивидуальный ник.
+7. **zenless_zone_zero**
+
+   Включение автоматического сбора наград для Petit Planet.\
+   Если вы хотите включить, установите для него значение true. Если нет, установите для него значение false.\
+   Если вы не играете в Petit Planet или ваша учетная запись не привязана к uid, установите для него значение false.
+
+8. **accountName** - Введите свой индивидуальный ник.
 
    Пожалуйста, введите здесь свой ник из HoYoLAB или игровой ник.
 
@@ -221,4 +228,5 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 2023-05-12 Обновление процесса gettoken[#2](https://github.com/canaria3406/hoyolab-auto-sign/pull/2).\
 2023-05-12 Добавлена поддержка уведомлений Telegram[#3](https://github.com/canaria3406/hoyolab-auto-sign/pull/3).\
 2023-05-13 Поддержка нескольких учетных записей HoYoLAB[#4](https://github.com/canaria3406/hoyolab-auto-sign/pull/4)\
-2024-07-10 Добавлена поддержка Zenless Zone Zero.
+2024-07-10 Добавлена поддержка Zenless Zone Zero и Tears of Themis.\
+2026-12-05 Добавлена поддержка Petit Planet.

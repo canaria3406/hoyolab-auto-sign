@@ -6,6 +6,7 @@ const profiles = [
     honkai_3: false,
     tears_of_themis: false,
     zenless_zone_zero: false,
+    petit_planet: false,
     accountName: "你的名字"
   }
 ];
@@ -14,7 +15,7 @@ const telegram_notify = true
 const myTelegramID = "1XXXXXXX0"
 const telegramBotToken = ""
 
-/** 以上為設定檔，請參考 https://github.com/canaria3406/hoyolab-auto-sign 之說明進行設定**/
+/** 以上為設定檔，請參考 https://github.com/canaria3406/hoyolab-auto-sign 之說明進行設定 **/
 /** 以下為程式碼，請勿更動 **/
 
 const urlDict = {
@@ -22,7 +23,8 @@ const urlDict = {
   Star_Rail: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?lang=zh-tw&act_id=e202303301540311',
   Honkai_3: 'https://sg-public-api.hoyolab.com/event/mani/sign?lang=zh-tw&act_id=e202110291205111',
   Tears_of_Themis: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?lang=zh-tw&act_id=e202308141137581',
-  Zenless_Zone_Zero: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign?lang=zh-tw&act_id=e202406031448091'
+  Zenless_Zone_Zero: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign?lang=zh-tw&act_id=e202406031448091',
+  Petit_Planet: 'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign?lang=zh-tw&act_id=e202611201450041',
 };
 
 const gameNameDict = {
@@ -30,10 +32,11 @@ const gameNameDict = {
   Star_Rail: '星穹鐵道',
   Honkai_3: '崩壞3rd',
   Tears_of_Themis: '未定事件簿',
-  Zenless_Zone_Zero: '絕區零'
+  Zenless_Zone_Zero: '絕區零',
+  Petit_Planet: '星布谷地',
 };
 
-/** 
+/**
   以下程式碼為某些遊戲需求的額外標頭
   更多資訊在 https://github.com/canaria3406/hoyolab-auto-sign/issues/52
 **/
@@ -62,7 +65,10 @@ const headerDict = {
   },
   Zenless_Zone_Zero: {
     'x-rpc-signgame': 'zzz',
-  }
+  },
+  Petit_Planet: {
+    'x-rpc-signgame': 'hyg',
+  },
 }
 
 async function main() {
@@ -81,6 +87,7 @@ function autoSignFunction({
   honkai_3 = false,
   tears_of_themis = false,
   zenless_zone_zero = false,
+  petit_planet = false,
   accountName
 }) {
   const urlsnheaders = [];
@@ -90,6 +97,7 @@ function autoSignFunction({
   if (honkai_3) urlsnheaders.push({ url: urlDict.Honkai_3, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Honkai_3"]} });
   if (tears_of_themis) urlsnheaders.push({ url: urlDict.Tears_of_Themis, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Tears_of_Themis"]} });
   if (zenless_zone_zero) urlsnheaders.push({ url: urlDict.Zenless_Zone_Zero, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Zenless_Zone_Zero"]} });
+  if (petit_planet) urlsnheaders.push({ url: urlDict.Petit_Planet, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Petit_Planet"]} });
 
   const options = {
     method: 'POST',

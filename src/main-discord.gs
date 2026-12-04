@@ -6,6 +6,7 @@ const profiles = [
     honkai_3: false,
     tears_of_themis: false,
     zenless_zone_zero: false,
+    petit_planet: false,
     accountName: "YOUR NICKNAME"
   }
 ];
@@ -22,10 +23,11 @@ const urlDict = {
   Star_Rail: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?lang=en-us&act_id=e202303301540311',
   Honkai_3: 'https://sg-public-api.hoyolab.com/event/mani/sign?lang=en-us&act_id=e202110291205111',
   Tears_of_Themis: 'https://sg-public-api.hoyolab.com/event/nxx/os/sign?lang=en-us&act_id=e202202281857121',
-  Zenless_Zone_Zero: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign?lang=en-us&act_id=e202406031448091'
+  Zenless_Zone_Zero: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign?lang=en-us&act_id=e202406031448091',
+  Petit_Planet: 'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign?lang=en-us&act_id=e202611201450041',
 };
 
-/** 
+/**
   The below code is written due to the some game(s) requiring a extra header. 
   More info about it on :  https://github.com/canaria3406/hoyolab-auto-sign/issues/52 
 **/
@@ -54,7 +56,10 @@ const headerDict = {
   },
   Zenless_Zone_Zero: {
     'x-rpc-signgame': 'zzz',
-  }
+  },
+  Petit_Planet: {
+    'x-rpc-signgame': 'hyg',
+  },
 }
 
 async function main() {
@@ -77,6 +82,7 @@ function autoSignFunction({
   honkai_3 = false,
   tears_of_themis = false,
   zenless_zone_zero = false,
+  petit_planet = false,
   accountName
 }) {
   const urlsnheaders = [];
@@ -86,6 +92,7 @@ function autoSignFunction({
   if (honkai_3) urlsnheaders.push({ url: urlDict.Honkai_3, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Honkai_3"]} });
   if (tears_of_themis) urlsnheaders.push({ url: urlDict.Tears_of_Themis, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Tears_of_Themis"]} });
   if (zenless_zone_zero) urlsnheaders.push({ url: urlDict.Zenless_Zone_Zero, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Zenless_Zone_Zero"]} });
+  if (petit_planet) urlsnheaders.push({ url: urlDict.Petit_Planet, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Petit_Planet"]} });
 
   const options = {
     method: 'POST',
