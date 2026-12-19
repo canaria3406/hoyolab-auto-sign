@@ -48,7 +48,7 @@ const profiles = [
 ```
 
 * Replace the `token` in the example with your own cookie. See the instructions below for how to get it.
-* You can store `token`, `discordWebhook`, `telegramBotToken` and `myTelegramID` in Script Properties. If you do, change the matching values in the code to `""`.
+* You can store `token`, `discordWebhook`, `telegramBotToken` and `myTelegramID` in Script Properties. The `myTelegramID` property takes precedence over the value in the code. For the other properties, set the matching values in the code to `""`.
 * If you have multiple accounts, do not store `token` in Script Properties. Enter each account’s own cookie in its `token`.
 
 > [!IMPORTANT]

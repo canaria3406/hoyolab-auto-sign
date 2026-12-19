@@ -47,7 +47,7 @@ const profiles = [
 ```
 
 * 請修改範例中的 `token`，替換成你自己的 Cookie，取得方式請見下方說明。
-* 你可以使用指令碼屬性儲存 `token`、`discordWebhook`、`telegramBotToken`、`myTelegramID`。若使用指令碼屬性，請將程式中對應的值改成 `""`。
+* 你可以使用指令碼屬性儲存 `token`、`discordWebhook`、`telegramBotToken`、`myTelegramID`。`myTelegramID` 優先讀取指令碼屬性，無須清空程式中的值。其他項目若使用指令碼屬性，請將程式中對應的值改成 `""`。
 * 多帳號使用者請勿使用指令碼屬性儲存 `token`，請在每個帳號的 `token` 分別填入該帳號的 Cookie。
 
 > [!IMPORTANT]

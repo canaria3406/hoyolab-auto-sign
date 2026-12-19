@@ -63,7 +63,7 @@ function main() {
     batch.text += (batch.text ? '\n\n' : '') + text;
   }
   const bot = telegramBotToken || props.telegramBotToken;
-  const chat_id = myTelegramID || props.myTelegramID;
+  const chat_id = props.myTelegramID || myTelegramID;
   const url = 'https://api.telegram.org/bot' + bot + '/sendMessage';
   for (const batch of batches) {
     if (!telegram_notify || !bot || !chat_id) break;

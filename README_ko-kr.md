@@ -48,7 +48,7 @@ const profiles = [
 ```
 
 * 예시의 `token`을 자신의 쿠키로 바꾸세요. 쿠키를 얻는 방법은 아래 설명을 참고하세요.
-* `token`, `discordWebhook`, `telegramBotToken`, `myTelegramID`는 스크립트 속성에 저장할 수 있습니다. 스크립트 속성을 사용하는 경우 코드의 해당 값을 `""`로 바꾸세요.
+* `token`, `discordWebhook`, `telegramBotToken`, `myTelegramID`는 스크립트 속성에 저장할 수 있습니다. `myTelegramID`는 스크립트 속성 값이 우선합니다. 다른 속성을 사용하려면 코드의 해당 값을 `""`로 바꾸세요.
 * 계정이 여러 개라면 `token`을 스크립트 속성에 저장하지 말고, 각 계정의 `token`에 해당 계정의 쿠키를 입력하세요.
 
 > [!IMPORTANT]
