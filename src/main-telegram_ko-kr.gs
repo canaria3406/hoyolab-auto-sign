@@ -1,6 +1,6 @@
 const profiles = [
   {
-    token: "ltoken_v2=gBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxCY; ltuid_v2=26XXXXX20;",
+    token: "ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltuid_v2=26XXXXX20;",
     genshin: true,
     honkai_star_rail: true,
     honkai_3: false,
@@ -48,7 +48,7 @@ function main() {
   const batches = [];
   const errors = new Set();
   for (const profile of profiles) {
-    const token = cookieValue(profile.token) || (profiles.length === 1 && cookieValue(props.HOYOLAB_TOKEN));
+    const token = cookieValue(profile.token) || (profiles.length === 1 && cookieValue(props.token));
     if (!token) {
       errors.add((profile.accountName || 'HoYoLAB') + ': 쿠키를 설정하세요');
       continue;

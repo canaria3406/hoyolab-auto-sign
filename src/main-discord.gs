@@ -1,6 +1,6 @@
 const profiles = [
   {
-    token: "ltoken_v2=gBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxCY; ltuid_v2=26XXXXX20;",
+    token: "ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltuid_v2=26XXXXX20;",
     genshin: true,
     honkai_star_rail: true,
     honkai_3: false,
@@ -48,15 +48,14 @@ function main() {
   const batches = [];
   const errors = new Set();
   for (const profile of profiles) {
-    const token = cookieValue(profile.token) || (profiles.length === 1 && cookieValue(props.HOYOLAB_TOKEN));
+    const token = cookieValue(profile.token) || (profiles.length === 1 && cookieValue(props.token));
     if (!token) {
       errors.add((profile.accountName || 'HoYoLAB') + ': Missing or invalid cookie');
       continue;
     }
     const { text, failed } = checkIn(profile, token);
     console[failed ? 'error' : 'log'](text);
-    const id = profile.discordID ?? myDiscordID;
-    const ping = failed && /^\d{1,20}$/.test(id) ? String(id) : '';
+    const ping = failed && /^\d{1,20}$/.test(myDiscordID) ? String(myDiscordID) : '';
     const content = (ping ? '<@' + ping + '> ' : '') + text;
     let batch = batches[batches.length - 1];
     if (!batch || batch.text.length + content.length + 2 > 2000) {
