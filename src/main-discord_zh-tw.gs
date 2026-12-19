@@ -5,7 +5,9 @@ const profiles = [
     honkai_star_rail: true,
     honkai_3: false,
     tears_of_themis: false,
+    tears_of_themis_server: "tw",
     zenless_zone_zero: false,
+    petit_planet: false,
     accountName: "你的名字"
   }
 ];
@@ -17,137 +19,125 @@ const discordWebhook = ""
 /** 以上為設定檔，請參考 https://github.com/canaria3406/hoyolab-auto-sign 之說明進行設定**/
 /** 以下為程式碼，請勿更動 **/
 
-const urlDict = {
-  Genshin: 'https://sg-hk4e-api.hoyolab.com/event/sol/sign?lang=zh-tw&act_id=e202102251931481',
-  Star_Rail: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?lang=zh-tw&act_id=e202303301540311',
-  Honkai_3: 'https://sg-public-api.hoyolab.com/event/mani/sign?lang=zh-tw&act_id=e202110291205111',
-  Tears_of_Themis: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?lang=zh-tw&act_id=e202308141137581',
-  Zenless_Zone_Zero: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign?lang=zh-tw&act_id=e202406031448091'
+// key, name, host, path, act_id, signgame, server
+const games = [
+  ["genshin", "原神", "sg-hk4e-api", "sol", "e202102251931481", "hk4e"],
+  ["honkai_star_rail", "崩壞：星穹鐵道", "sg-public-api", "luna/os", "e202303301540311", "hkrpg"],
+  ["honkai_3", "崩壞3rd", "sg-public-api", "mani", "e202110291205111", "bh3"],
+  ["tears_of_themis", "未定事件簿 (Global)", "sg-public-api", "luna/nxx/os", "e202202281857121", "nxx", "global"],
+  ["tears_of_themis", "未定事件簿 (TW)", "sg-public-api", "luna/os", "e202308141137581", "", "tw"],
+  ["zenless_zone_zero", "絕區零", "sg-public-api", "luna/zzz/os", "e202406031448091", "zzz"],
+  ["petit_planet", "星布谷地", "sg-act-public-api", "luna/hyg/os", "e202611201450041", "hyg"]
+];
+const signHeaders = {
+  "Accept": "application/json, text/plain, */*",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
+  "Origin": "https://act.hoyolab.com",
+  "Referer": "https://act.hoyolab.com/",
+  "x-rpc-client_type": "4",
+  "x-rpc-app_version": "2.34.1"
+};
+const messages = {
+  offline: "連線失敗", invalid: "回應格式錯誤", duplicate: "旅行者/開拓者/艦長，你已經簽到過了~",
+  captcha: "需要圖形驗證，請手動簽到", login: "請確認登入狀態、活動 ID 與遊戲請求標頭", role: "找不到角色，請確認伺服器",
+  malformed: "請求格式錯誤，請檢查參數與標頭", cookie: "Cookie 無效，請重新登入", ended: "活動已結束"
 };
 
-/** 
-  https://github.com/canaria3406/hoyolab-auto-sign/issues/52 
-**/
-const headerDict = {
-  default: {
-    'Accept': 'application/json, text/plain, */*',
-    'Accept-Encoding': 'gzip, deflate, br',
-    'Connection': 'keep-alive',
-    'x-rpc-app_version': '2.34.1',
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36',
-    'x-rpc-client_type': '4',
-    'Referer': 'https://act.hoyolab.com/',
-    'Origin': 'https://act.hoyolab.com',
-  },
-  Genshin: {
-
-  },
-  Star_Rail: {
-
-  },
-  Honkai_3: {
-
-  },
-  Tears_of_Themis: {
-
-  },
-  Zenless_Zone_Zero: {
-    'x-rpc-signgame': 'zzz',
-  }
-}
-
-async function main() {
-  const messages = await Promise.all(profiles.map(autoSignFunction));
-  const hoyolabResp = `${messages.join('\n\n')}`;
-
-  if (discord_notify && discordWebhook) {
-    postWebhook(hoyolabResp);
-  }
-}
-
-function discordPing() {
-  return myDiscordID ? `<@${myDiscordID}> ` : '';
-}
-
-function autoSignFunction({
-  token,
-  genshin = false,
-  honkai_star_rail = false,
-  honkai_3 = false,
-  tears_of_themis = false,
-  zenless_zone_zero = false,
-  accountName
-}) {
-  const urlsnheaders = [];
-
-  if (genshin) urlsnheaders.push({ url: urlDict.Genshin, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Genshin"]} });
-  if (honkai_star_rail) urlsnheaders.push({ url: urlDict.Star_Rail, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Star_Rail"]} });
-  if (honkai_3) urlsnheaders.push({ url: urlDict.Honkai_3, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Honkai_3"]} });
-  if (tears_of_themis) urlsnheaders.push({ url: urlDict.Tears_of_Themis, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Tears_of_Themis"]} });
-  if (zenless_zone_zero) urlsnheaders.push({ url: urlDict.Zenless_Zone_Zero, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Zenless_Zone_Zero"]} });
-
-  const options = {
-    method: 'POST',
-    muteHttpExceptions: true,
-  };
-
-  let response = `${accountName} 的自動簽到作業已完成`;
-
-  var sleepTime = 0
-  const httpResponses = []
-  for (const urlnheaders of urlsnheaders) {
-    Utilities.sleep(sleepTime);
-    httpResponses.push(UrlFetchApp.fetch(urlnheaders.url, { ...options, headers: urlnheaders.headers }));
-    sleepTime = 1000;
-  }
-  
-  for (const [i, hoyolabResponse] of httpResponses.entries()) {
-    const responseJson = JSON.parse(hoyolabResponse);
-    const checkInResult = responseJson.message;
-    const enGameName = Object.keys(urlDict).find(key => urlDict[key] === urlsnheaders[i].url)
-    switch (enGameName) {
-      case 'Genshin':
-      gameName = '原神';
-      break;
-      case 'Star_Rail':
-      gameName = '星穹鐵道';
-      break;
-      case 'Honkai_3':
-      gameName = '崩壞3rd';
-      break;
-      case 'Tears_of_Themis':
-      gameName = '未定事件簿';
-      break;
-      case 'Zenless_Zone_Zero':
-      gameName = '絕區零';
-      break;
+function main() {
+  const props = PropertiesService.getScriptProperties().getProperties();
+  const batches = [];
+  const errors = new Set();
+  for (const profile of profiles) {
+    const token = cookieValue(profile.token) || (profiles.length === 1 && cookieValue(props.HOYOLAB_TOKEN));
+    if (!token) {
+      errors.add((profile.accountName || 'HoYoLAB') + ': 請設定 Cookie');
+      continue;
     }
-    const isError = checkInResult != "OK";
-    const bannedCheck = responseJson.data?.gt_result?.is_risk;
-
-    if (bannedCheck) {
-      response += `\n${gameName}: ${discordPing()} 自動簽到失敗，受到圖形驗證阻擋。`;
-    } else {
-      response += `\n${gameName}: ${isError ? discordPing() : ""}${checkInResult}`;
+    const { text, failed } = checkIn(profile, token);
+    console[failed ? 'error' : 'log'](text);
+    const id = profile.discordID ?? myDiscordID;
+    const ping = failed && /^\d{1,20}$/.test(id) ? String(id) : '';
+    const content = (ping ? '<@' + ping + '> ' : '') + text;
+    let batch = batches[batches.length - 1];
+    if (!batch || batch.text.length + content.length + 2 > 2000) {
+      batch = { text: '', users: [] };
+      batches.push(batch);
     }
+    batch.text += (batch.text ? '\n\n' : '') + content;
+    if (ping && !batch.users.includes(ping)) batch.users.push(ping);
   }
-
-  return response;
+  const url = discordWebhook || props.discordWebhook;
+  for (const batch of batches) {
+    if (!discord_notify || !url) break;
+    const payload = { username: '自動簽到', avatar_url: 'https://i.imgur.com/LI1D4hP.png',
+      content: batch.text, allowed_mentions: { parse: [], users: batch.users } };
+    const [status] = post(url, payload);
+    if (status < 200 || status >= 300) errors.add('通知發送失敗，請檢查設定');
+  }
+  if (errors.size) throw new Error([...errors].join('\n'));
 }
 
-function postWebhook(data) {
-  let payload = JSON.stringify({
-    'username': '自動簽到',
-    'avatar_url': 'https://i.imgur.com/LI1D4hP.png',
-    'content': data
-  });
+function cookieValue(value) {
+  if (typeof value !== 'string' || /[\r\n]/.test(value)) return '';
+  // Ignore masked credentials from older examples, including full browser cookies.
+  const sample = /(?:^|;)\s*(?:ltoken|ltuid|account_id)(?:_v2)?\s*=\s*(?:gBx{8,}CY|v2_(?:CANARIA|GENSHIN)x{8,}\d+|\d*x{5,}\d*|YOUR_VALUE|YOUR_ID|你的值)\s*(?:;|$)/i;
+  return sample.test(value) ? '' : value.trim();
+}
 
-  const options = {
-    method: 'POST',
-    contentType: 'application/json',
-    payload: payload,
-    muteHttpExceptions: true
-  };
+function enabled(value) {
+  return value === true || value === 1 || (typeof value === 'string' && /^(true|1)$/i.test(value.trim()));
+}
 
-  UrlFetchApp.fetch(discordWebhook, options);
+function checkIn(profile, cookie) {
+  const region = profile.tears_of_themis_server ?? 'tw';
+  const account = String(profile.accountName || 'HoYoLAB').replace(/[\r\n]/g, ' ').slice(0, 100);
+  let failed = enabled(profile.tears_of_themis) && !['global', 'tw', 'both'].includes(region);
+  const lines = failed ? ['未定事件簿伺服器設定錯誤'] : [];
+  for (const [key, name, host, path, id, signgame, server] of games) {
+    if (!enabled(profile[key]) || (server && region !== 'both' && region !== server)) continue;
+    if (lines.length) Utilities.sleep(1000);
+    const url = 'https://' + host + '.hoyolab.com/event/' + path + '/sign?lang=zh-tw';
+    const headers = { Cookie: cookie, ...signHeaders };
+    if (signgame) headers['x-rpc-signgame'] = signgame;
+    const query = key === 'petit_planet' ? '' : '&act_id=' + id;
+    const result = classify(...post(url + query, { act_id: id }, headers), messages, cookie);
+    if (result.failed) failed = true;
+    lines.push(name + ': ' + result.text);
+  }
+  return { text: account + '\n' + (lines.join('\n') || '未啟用任何遊戲'), failed: failed || !lines.length };
+}
+
+function post(url, data, headers = {}) {
+  try {
+    const res = UrlFetchApp.fetch(url, {
+      method: 'post', headers, contentType: 'application/json', payload: JSON.stringify(data),
+      muteHttpExceptions: true, followRedirects: false
+    });
+    return [res.getResponseCode(), res.getContentText()];
+  } catch { return [0, '']; }
+}
+
+function classify(status, body, messages, cookie) {
+  const fail = text => ({ text, failed: true });
+  if (!status) return fail(messages.offline);
+  if (status !== 200) return fail('HTTP ' + status);
+  let reply;
+  try { reply = JSON.parse(body); } catch { return fail(messages.invalid); }
+  const { retcode, data, message } = reply || {};
+  const risk = value => [true, 1, '1', 'true'].includes(value);
+  if (risk(data?.is_risk) || risk(data?.gt_result?.is_risk) || Number(data?.risk_code || 0)) return fail(messages.captcha);
+  if (retcode === 0) return { text: 'OK', failed: false };
+  if (retcode === -5003) return { text: messages.duplicate, failed: false };
+  if (!Number.isInteger(retcode)) return fail(messages.invalid);
+  const hints = { '-100': messages.login, '-10001': messages.malformed, '-10002': messages.role,
+    '10001': messages.cookie, '-1071': messages.cookie, '-500012': messages.ended };
+  const hint = hints[retcode];
+  const detail = typeof message === 'string' ? message.trim() : '';
+  if (retcode === -500012 && /^(?:活[动動]已[结結]束|(?:the )?event (?:has )?ended)[。.!！]?\s*(?:[（(]-500012[)）])?$/i.test(detail))
+    return fail('HoYoLAB ' + retcode + ' · ' + hint);
+  const secrets = (cookie || '').split(';').map(s => s.slice(s.indexOf('=') + 1).trim());
+  const safe = detail.length <= 120 && !/^(ok|success)$/i.test(detail) &&
+    !/[\x00-\x1f<>@=]|https?:|bearer|token|cookie|authorization|[a-z0-9_-]{24,}/i.test(detail) &&
+    !secrets.some(value => value && (detail === value || (value.length >= 6 && detail.includes(value))));
+  return fail([...new Set(['HoYoLAB ' + retcode, hint, safe && detail].filter(Boolean))].join(' · '));
 }
