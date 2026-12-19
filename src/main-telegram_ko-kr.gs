@@ -48,7 +48,7 @@ function main() {
   const batches = [];
   const errors = new Set();
   for (const profile of profiles) {
-    const token = cookieValue(profile.token) || (profiles.length === 1 && cookieValue(props.token));
+    const token = (profiles.length === 1 && cookieValue(props.token)) || cookieValue(profile.token);
     if (!token) {
       errors.add((profile.accountName || 'HoYoLAB') + ': 쿠키를 설정하세요');
       continue;
@@ -62,7 +62,7 @@ function main() {
     }
     batch.text += (batch.text ? '\n\n' : '') + text;
   }
-  const bot = telegramBotToken || props.telegramBotToken;
+  const bot = props.telegramBotToken || telegramBotToken;
   const chat_id = props.myTelegramID || myTelegramID;
   const url = 'https://api.telegram.org/bot' + bot + '/sendMessage';
   for (const batch of batches) {

@@ -47,7 +47,7 @@ const profiles = [
 ```
 
 * 请修改示例中的 `token`，替换成你自己的 Cookie，获取方法请见下方说明。
-* 你可以使用脚本属性保存 `token`、`discordWebhook`、`telegramBotToken`、`myTelegramID`。`myTelegramID` 优先读取脚本属性，无需清空代码中的值。其他项目若使用脚本属性，请将代码中对应的值改为 `""`。
+* 你可以使用脚本属性保存 `token`、`discordWebhook`、`telegramBotToken`、`myTelegramID`。所有值均优先读取脚本属性，若使用脚本属性，请将代码中对应的值改为 `""`。
 * 多账号用户请勿使用脚本属性保存 `token`，请在每个账号的 `token` 中分别填入该账号的 Cookie。
 
 > [!IMPORTANT]

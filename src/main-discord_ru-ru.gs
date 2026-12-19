@@ -48,7 +48,7 @@ function main() {
   const batches = [];
   const errors = new Set();
   for (const profile of profiles) {
-    const token = cookieValue(profile.token) || (profiles.length === 1 && cookieValue(props.token));
+    const token = (profiles.length === 1 && cookieValue(props.token)) || cookieValue(profile.token);
     if (!token) {
       errors.add((profile.accountName || 'HoYoLAB') + ': Проверьте настройки куки');
       continue;
@@ -65,7 +65,7 @@ function main() {
     batch.text += (batch.text ? '\n\n' : '') + content;
     if (ping && !batch.users.includes(ping)) batch.users.push(ping);
   }
-  const url = discordWebhook || props.discordWebhook;
+  const url = props.discordWebhook || discordWebhook;
   for (const batch of batches) {
     if (!discord_notify || !url) break;
     const payload = { username: 'Автоотметка', avatar_url: 'https://i.imgur.com/LI1D4hP.png',

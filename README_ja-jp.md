@@ -48,7 +48,7 @@ const profiles = [
 ```
 
 * 例の `token` を自分の Cookie に置き換えてください。取得方法は下記をご覧ください。
-* `token`、`discordWebhook`、`telegramBotToken`、`myTelegramID` はスクリプト プロパティに保存できます。`myTelegramID` はスクリプト プロパティの値が優先されます。その他のプロパティを使う場合は、コード内の対応する値を `""` にしてください。
+* `token`、`discordWebhook`、`telegramBotToken`、`myTelegramID` はスクリプト プロパティに保存できます。すべての項目でスクリプト プロパティの値が優先されます。スクリプト プロパティを使う場合は、コード内の対応する値を `""` にしてください。
 * 複数アカウントの場合は `token` をスクリプト プロパティに保存せず、各アカウントの `token` にそれぞれの Cookie を入力してください。
 
 > [!IMPORTANT]
