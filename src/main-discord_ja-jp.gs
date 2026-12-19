@@ -103,7 +103,8 @@ function checkIn(profile, cookie) {
     if (result.failed) failed = true;
     lines.push(name + ': ' + result.text);
   }
-  return { text: account + '\n' + (lines.join('\n') || 'ゲームが選択されていません'), failed: failed || !lines.length };
+  const title = failed || !lines.length ? account : `${account} の自動チェックインが完了しました`;
+  return { text: title + '\n' + (lines.join('\n') || 'ゲームが選択されていません'), failed: failed || !lines.length };
 }
 
 function post(url, data, headers = {}) {

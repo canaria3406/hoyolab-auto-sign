@@ -38,7 +38,7 @@ const signHeaders = {
   "x-rpc-app_version": "2.34.1"
 };
 const messages = {
-  offline: "Connection failed", invalid: "Unexpected response", duplicate: "Traveler/Trailblazer/Captain, you've already checked in today",
+  offline: "Connection failed", invalid: "Unexpected response", duplicate: "Already checked in today",
   captcha: "CAPTCHA required. Check in manually.", login: "Check login, activity ID and game headers.", role: "No character found. Check the server.",
   malformed: "Malformed request. Check parameters and headers.", cookie: "Invalid cookies. Sign in again.", ended: "The event has ended."
 };
@@ -103,7 +103,8 @@ function checkIn(profile, cookie) {
     if (result.failed) failed = true;
     lines.push(name + ': ' + result.text);
   }
-  return { text: account + '\n' + (lines.join('\n') || 'No games enabled'), failed: failed || !lines.length };
+  const title = failed || !lines.length ? account : `Check-in completed for ${account}`;
+  return { text: title + '\n' + (lines.join('\n') || 'No games enabled'), failed: failed || !lines.length };
 }
 
 function post(url, data, headers = {}) {

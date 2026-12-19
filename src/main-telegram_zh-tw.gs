@@ -38,7 +38,7 @@ const signHeaders = {
   "x-rpc-app_version": "2.34.1"
 };
 const messages = {
-  offline: "連線失敗", invalid: "回應格式錯誤", duplicate: "旅行者/開拓者/艦長，你已經簽到過了~",
+  offline: "連線失敗", invalid: "回應格式錯誤", duplicate: "你已經簽到過了~",
   captcha: "需要圖形驗證，請手動簽到", login: "請確認登入狀態、活動 ID 與遊戲請求標頭", role: "找不到角色，請確認伺服器",
   malformed: "請求格式錯誤，請檢查參數與標頭", cookie: "Cookie 無效，請重新登入", ended: "活動已結束"
 };
@@ -101,7 +101,8 @@ function checkIn(profile, cookie) {
     if (result.failed) failed = true;
     lines.push(name + ': ' + result.text);
   }
-  return { text: account + '\n' + (lines.join('\n') || '未啟用任何遊戲'), failed: failed || !lines.length };
+  const title = failed || !lines.length ? account : `${account} 的自動簽到作業已完成`;
+  return { text: title + '\n' + (lines.join('\n') || '未啟用任何遊戲'), failed: failed || !lines.length };
 }
 
 function post(url, data, headers = {}) {

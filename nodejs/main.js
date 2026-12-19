@@ -40,7 +40,8 @@ for (const profile of profiles) {
   const cookie = cookieValue(profile.token);
   const account = String(profile.accountName || 'HoYoLAB').replace(/[\r\n]/g, ' ').slice(0, 100);
   const { lines, failed } = cookie ? await checkIn(profile, cookie) : { lines: [t.auth], failed: true };
-  const text = [account, ...lines].join('\n');
+  const title = failed ? account : t.completed(account);
+  const text = [title, ...lines].join('\n');
   console[failed ? 'error' : 'log'](text);
   reports.push({ text, failed });
 }

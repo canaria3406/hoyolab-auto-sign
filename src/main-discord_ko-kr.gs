@@ -103,7 +103,8 @@ function checkIn(profile, cookie) {
     if (result.failed) failed = true;
     lines.push(name + ': ' + result.text);
   }
-  return { text: account + '\n' + (lines.join('\n') || '선택한 게임이 없습니다'), failed: failed || !lines.length };
+  const title = failed || !lines.length ? account : `${account}님의 자동 출석이 완료되었습니다`;
+  return { text: title + '\n' + (lines.join('\n') || '선택한 게임이 없습니다'), failed: failed || !lines.length };
 }
 
 function post(url, data, headers = {}) {

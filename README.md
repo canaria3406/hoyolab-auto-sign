@@ -184,8 +184,14 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 </details>
 
 ## Demo
-If the auto check in process is success, it will send "OK".
-If you have already check in today, it will send "Traveler/Trailblazer/Captain, you've already checked in today"
+
+```text
+Check-in completed for HuTao
+Genshin Impact: OK
+Honkai: Star Rail: Already checked in today
+```
+
+If any check-in fails, the first line shows only the account name.
 
 <details>
 <summary><b>Single HoYoLAB account auto check-in with Discord notification and ping.</b></summary>

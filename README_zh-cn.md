@@ -177,8 +177,14 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 </details>
 
 ## Demo
-若自动签到完成，则发送 OK
-若今天已签到过，则发送 旅行者/开拓者/舰长，你已经签到过了~
+
+```text
+胡桃 的自动签到作业已完成
+原神: OK
+崩坏：星穹铁道: 你已经签到过了~
+```
+
+若有游戏签到失败，首行只显示账号名称。
 
 <details>
 <summary><b>示例 单账号自动签到、进行 Discord 通知、进行 Discord tag</b></summary>

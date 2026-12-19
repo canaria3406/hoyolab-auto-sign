@@ -38,7 +38,7 @@ const signHeaders = {
   "x-rpc-app_version": "2.34.1"
 };
 const messages = {
-  offline: "连接失败", invalid: "响应格式错误", duplicate: "旅行者/开拓者/舰长，你已经签到过了~",
+  offline: "连接失败", invalid: "响应格式错误", duplicate: "你已经签到过了~",
   captcha: "需要图形验证，请手动签到", login: "请检查登录状态、活动 ID 和游戏请求头", role: "找不到角色，请确认服务器",
   malformed: "请求格式错误，请检查参数和请求头", cookie: "Cookie 无效，请重新登录", ended: "活动已结束"
 };
@@ -101,7 +101,8 @@ function checkIn(profile, cookie) {
     if (result.failed) failed = true;
     lines.push(name + ': ' + result.text);
   }
-  return { text: account + '\n' + (lines.join('\n') || '未启用任何游戏'), failed: failed || !lines.length };
+  const title = failed || !lines.length ? account : `${account} 的自动签到作业已完成`;
+  return { text: title + '\n' + (lines.join('\n') || '未启用任何游戏'), failed: failed || !lines.length };
 }
 
 function post(url, data, headers = {}) {

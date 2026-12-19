@@ -184,8 +184,14 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 </details>
 
 ## 実行例
-成功時は「OK」と通知されます。
-すでに受け取っている場合は「本日分は受け取り済みです」と通知されます。
+
+```text
+HuTao の自動チェックインが完了しました
+原神: OK
+崩壊：スターレイル: 本日分は受け取り済みです
+```
+
+いずれかのゲームで受け取りに失敗した場合、先頭行にはアカウント名だけが表示されます。
 
 <details>
 <summary><b>1 つのアカウントで自動受け取りと Discord 通知、メンションを有効にする例</b></summary>

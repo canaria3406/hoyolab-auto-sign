@@ -184,8 +184,14 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 </details>
 
 ## 실행 예시
-자동 출석에 성공하면 “OK”를 보냅니다.
-이미 출석한 경우 “오늘은 이미 출석했습니다”를 보냅니다.
+
+```text
+HuTao님의 자동 출석이 완료되었습니다
+원신: OK
+붕괴: 스타레일: 오늘은 이미 출석했습니다
+```
+
+한 게임이라도 출석에 실패하면 첫 줄에는 계정 이름만 표시됩니다.
 
 <details>
 <summary><b>계정 하나로 자동 출석하고 Discord 알림과 멘션 받기</b></summary>

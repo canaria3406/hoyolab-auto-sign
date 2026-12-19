@@ -1,6 +1,7 @@
 // Messages and game names for each HOYOLAB_LANG value.
 export default {
   "en-us": {
+    completed: account => `Check-in completed for ${account}`,
     names: {
       genshin: "Genshin Impact",
       honkai_star_rail: "Honkai: Star Rail",
@@ -16,7 +17,7 @@ export default {
     messages: {
       offline: "Connection failed",
       invalid: "Unexpected response",
-      duplicate: "Traveler/Trailblazer/Captain, you've already checked in today",
+      duplicate: "Already checked in today",
       captcha: "CAPTCHA required. Check in manually.",
       login: "Check login, activity ID and game headers.",
       role: "No character found. Check the server.",
@@ -27,6 +28,7 @@ export default {
     discordName: "auto-sign"
   },
   "zh-tw": {
+    completed: account => `${account} 的自動簽到作業已完成`,
     names: {
       genshin: "原神",
       honkai_star_rail: "崩壞：星穹鐵道",
@@ -42,7 +44,7 @@ export default {
     messages: {
       offline: "連線失敗",
       invalid: "回應格式錯誤",
-      duplicate: "旅行者/開拓者/艦長，你已經簽到過了~",
+      duplicate: "你已經簽到過了~",
       captcha: "需要圖形驗證，請手動簽到",
       login: "請確認登入狀態、活動 ID 與遊戲請求標頭",
       role: "找不到角色，請確認伺服器",
@@ -53,6 +55,7 @@ export default {
     discordName: "自動簽到"
   },
   "ru-ru": {
+    completed: account => `Автоматический сбор наград завершён для ${account}`,
     names: {
       genshin: "Genshin Impact",
       honkai_star_rail: "Honkai: Star Rail",
@@ -79,6 +82,7 @@ export default {
     discordName: "Автоотметка"
   },
   "zh-cn": {
+    completed: account => `${account} 的自动签到作业已完成`,
     names: {
       genshin: "原神",
       honkai_star_rail: "崩坏：星穹铁道",
@@ -94,7 +98,7 @@ export default {
     messages: {
       offline: "连接失败",
       invalid: "响应格式错误",
-      duplicate: "旅行者/开拓者/舰长，你已经签到过了~",
+      duplicate: "你已经签到过了~",
       captcha: "需要图形验证，请手动签到",
       login: "请检查登录状态、活动 ID 和游戏请求头",
       role: "找不到角色，请确认服务器",
@@ -105,6 +109,7 @@ export default {
     discordName: "自动签到"
   },
   "ja-jp": {
+    completed: account => `${account} の自動チェックインが完了しました`,
     names: {
       genshin: "原神",
       honkai_star_rail: "崩壊：スターレイル",
@@ -131,6 +136,7 @@ export default {
     discordName: "自動チェックイン"
   },
   "ko-kr": {
+    completed: account => `${account}님의 자동 출석이 완료되었습니다`,
     names: {
       genshin: "원신",
       honkai_star_rail: "붕괴: 스타레일",

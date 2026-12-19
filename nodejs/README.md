@@ -170,8 +170,7 @@ Telegram notify is enabled when both variables are not empty. Discord and Telegr
 </details>
 
 ## Demo
-If the auto check in process is success, it will print "OK".
-If you have already check in today, it will print "Traveler/Trailblazer/Captain, you've already checked in today"
+Successful check-ins show `OK`. Repeat check-ins show `Already checked in today`. If any check-in fails, the first line shows only the account name.
 
 Duplicate check-ins count as success. Check-in errors, invalid settings and notification failures return exit code 1, so your scheduler can report them. Complete any CAPTCHA manually on HoYoLAB.
 
@@ -189,7 +188,7 @@ node main.js
 ```
 
 ```text
-HuTao
+Check-in completed for HuTao
 Genshin Impact: OK
 Honkai: Star Rail: OK
 ```
@@ -208,9 +207,9 @@ node main.js
 ```
 
 ```text
-accountA
+Check-in completed for accountA
 Genshin Impact: OK
-accountB
+Check-in completed for accountB
 Honkai Impact 3rd: OK
 ```
 
