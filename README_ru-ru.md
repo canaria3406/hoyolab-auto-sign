@@ -6,15 +6,15 @@
 <p align="center">
     <img src="https://img.shields.io/github/license/canaria3406/hoyolab-auto-sign?style=flat-square" alt="">
     <img src="https://img.shields.io/github/stars/canaria3406/hoyolab-auto-sign?style=flat-square" alt="">
-    <br><a href="/README_zh-tw.md">繁體中文</a>　<a href="/README.md">English</a>　<b>Русский</b>
+    <br><a href="/README_zh-tw.md">繁體中文</a>　<a href="/README_zh-cn.md">简体中文</a>　<a href="/README.md">English</a>　<b>Русский</b>　<a href="/README_ja-jp.md">日本語</a>　<a href="/README_ko-kr.md">한국어</a>
 </p>
 
-Легковесный, безопасный и бесплатный скрипт, который автоматически собирает ежедневные награды HoYoLAB.
-Поддерживает Genshin Impact, Honkai Impact 3rd, Honkai: Star Rail, Tears of Themis и Zenless Zone Zero. Поддерживает нескольких учетных записей.
+Легковесный, безопасный и бесплатный скрипт, который автоматически собирает ежедневные награды HoYoLAB.\
+Поддерживает Genshin Impact, Honkai Impact 3rd, Honkai: Star Rail, Tears of Themis, Zenless Zone Zero и Petit Planet. Поддерживает несколько учетных записей.
 
 ## Преимущества
 
-- **Легковесность** - скрипт требует минимальной настройки и состоит всего из 90 строк кода.
+- **Легковесность** - скрипт требует минимальной настройки и содержит всего около 100 строк кода.
 - **Безопасность** - скрипт можно самостоятельно развернуть в Google Apps Script, не беспокоясь об утечке данных.
 - **Бесплатность** - Google Apps Script в настоящее время является бесплатным сервисом.
 - **Простота** - скрипт может запускаться без браузера и автоматически уведомит вас через Discord или Telegram.
@@ -22,7 +22,7 @@
 ## Установка
 
 1. Перейдите в [Google Apps Script](https://script.google.com/home/start) и создайте новый проект с вашим пользовательским именем.
-2. Выберите редактор и вставьте код( [Версия Discord](https://github.com/canaria3406/hoyolab-auto-sign/blob/main/src/main-discord.gs) / [Версия Telegram](https://github.com/canaria3406/hoyolab-auto-sign/blob/main/src/main-telegram.gs) ). Обратитесь к приведенным ниже инструкциям, чтобы настроить конфигурационный файл и сохранить его.
+2. Выберите редактор и вставьте код( [Версия Discord](https://github.com/canaria3406/hoyolab-auto-sign/blob/main/src/main-discord_ru-ru.gs) / [Версия Telegram](https://github.com/canaria3406/hoyolab-auto-sign/blob/main/src/main-telegram_ru-ru.gs) ). Обратитесь к приведенным ниже инструкциям, чтобы настроить конфигурационный файл и сохранить его.
 3. Выберите "main" и нажмите кнопку "Выполнить" наверху.
    Предоставьте необходимые разрешения и подтвердите правильность конфигурации (выполнение начато > завершено).
 4. Нажмите кнопку "Триггеры" с левой стороны и добавьте новый триггер.\
@@ -36,33 +36,53 @@
 ```javascript
 const profiles = [
   {
-    token: "ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltuid_v2=26XXXXX20;",
+    token: "ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltuid_v2=26XXXXX20;",
     genshin: true,
     honkai_star_rail: true,
     honkai_3: false,
     tears_of_themis: false,
+    tears_of_themis_server: "global",
     zenless_zone_zero: false,
+    petit_planet: false,
     accountName: "ВАШ НИК"
   }
 ];
 ```
 
-> HoYoLAB изменила правила для токенов в июле 2023 года, перейдя с предыдущих "ltoken" и "ltuid" на "ltoken_v2" и "ltuid_v2".
+* Замените `token` в примере своими куки. Как их получить, описано ниже.
+* `token`, `discordWebhook`, `telegramBotToken` и `myTelegramID` можно хранить в свойствах скрипта. В этом случае замените соответствующие значения в коде на `""`.
+* При нескольких аккаунтах не храните `token` в свойствах скрипта: укажите куки каждого аккаунта в его `token`.
 
-> \[!IMPORTANT\]
-> HoYoLAB изменила куки на HttpOnly. Теперь невозможно считывать файлы куки с использованием кода getToken.js.\
-> Пожалуйста, воспользуйтесь методом ручного копирования файла куки для получения ltoken_v2 и ltuid_v2.
+> [!IMPORTANT]
+> HoYoLAB изменила куки на HttpOnly. Пожалуйста, воспользуйтесь методом ручного копирования файла куки для получения ltoken_v2 и ltuid_v2.\
+> Не публикуйте куки в коде, на снимках экрана или в обсуждениях. Не открывайте доступ к проекту скрипта.
+
+**Как получить `token`**
+
+Значение `token` состоит из двух файлов куки одного аккаунта HoYoLAB.
+
+1. Войдите в [HoYoLAB](https://www.hoyolab.com/home) в браузере на компьютере. Проверьте аккаунт в правом верхнем углу. Перед первым запуском откройте страницу ежедневных наград игры и попробуйте получить награду вручную.
+2. На вкладке HoYoLAB нажмите `F12` или щёлкните правой кнопкой мыши и выберите «Исследовать». Откройте список куки в браузере.
+   - **Chrome / Edge** — **Application** (если вкладка скрыта, нажмите `»`) → **Storage → Cookies → `https://www.hoyolab.com`**.
+   - **Firefox** — **Storage → Cookies → `https://www.hoyolab.com`**.
+3. Введите `v2` в поле фильтра. Поочерёдно выберите строки `ltoken_v2` и `ltuid_v2` и скопируйте каждое значение **Value** целиком. Если в таблице видно `…`, скопируйте значение из нижней панели. Сохраните префикс `v2_` в `ltoken_v2`. Для `ltuid_v2` используйте значение куки, а не игровой UID.
+4. В примере ниже замените значения после `ltoken_v2=` и `ltuid_v2=` скопированными значениями соответственно. Оставьте имена, знаки равенства и точки с запятой в одной строке. Не добавляйте кавычки, префикс `Cookie:` или другие куки.
+
+   ```text
+   ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltuid_v2=26XXXXX20;
+   ```
+
+5. Вставьте всю строку в `token` в коде. Чтобы использовать свойства скрипта, откройте в Google Apps Script «Настройки проекта → Свойства скрипта → Добавить свойство», укажите имя `token`, вставьте всю строку в поле значения и сохраните свойства скрипта.
+6. Запустите `main` и проверьте журнал выполнения для каждой игры. `OK` и сообщение о том, что награда уже получена, означают успех.
+
+Если строк нет, проверьте вход в аккаунт, выберите домен HoYoLAB и обновите страницу. При ошибке входа в нескольких играх войдите заново и обновите оба значения. Если ошибка только в одной игре, проверьте персонажа и сервер.
 
 <details>
 <summary><b>Настройки HoYoLAB</b></summary>
 
-1. **token** - Введите токен для сбора наград на странице HoYoLAB.
+1. **token**
 
-   После входа на [страницу сбора наград в HoYoLAB](https://www.hoyalab.com/circles), нажмите клавишу F12, чтобы войти в консоль.\
-   ~~Вставьте следующий код и запустите его, чтобы получить токен. Скопируйте токен и заключите его в "кавычки".~~\\
-
-   > HoYoLAB изменила куки на HttpOnly. Теперь невозможно считывать файлы куки с использованием кода getToken.js.\
-   > Пожалуйста, воспользуйтесь методом ручного копирования файла куки для получения ltoken_v2 и ltuid_v2.
+   Для одного аккаунта оставьте поле пустым, чтобы использовать свойство скрипта `token`. Для нескольких аккаунтов укажите куки каждого в соответствующем поле `token`. При отсутствии куки скрипт выдаст ошибку.
 
 2. **genshin**
 
@@ -88,20 +108,28 @@ const profiles = [
    Если вы хотите включить, установите для него значение true. Если нет, установите для него значение false.\
    Если вы не играете в Tears of Themis или ваша учетная запись не привязана к uid, установите для него значение false.
 
-6. **zenless_zone_zero**
+6. **tears_of_themis_server**
+
+   Включите `tears_of_themis` и выберите `"global"` для международного сервера, `"tw"` для сервера на традиционном китайском или `"both"` для обоих. В версии на традиционном китайском по умолчанию используется `"tw"`, в остальных — `"global"`.
+
+7. **zenless_zone_zero**
 
    Включение автоматического сбора наград для Zenless Zone Zero.\
    Если вы хотите включить, установите для него значение true. Если нет, установите для него значение false.\
    Если вы не играете в Zenless Zone Zero или ваша учетная запись не привязана к uid, установите для него значение false.
 
-7. **accountName** - Введите свой индивидуальный ник.
+8. **petit_planet**
+
+   Укажите true, чтобы включить автоматический сбор наград в Petit Planet. В противном случае укажите false или удалите эту строку.
+
+9. **accountName** - Введите свой индивидуальный ник.
 
    Пожалуйста, введите здесь свой ник из HoYoLAB или игровой ник.
 
 </details>
 
 <details>
-<summary><b>Настройки уведомления discord (только для <a href="https://github.com/canaria3406/hoyolab-auto-sign/blob/main/src/main-discord.gs">Discord версии</a>)</b></summary>
+<summary><b>Настройки уведомления discord (только для <a href="https://github.com/canaria3406/hoyolab-auto-sign/blob/main/src/main-discord_ru-ru.gs">Discord версии</a>)</b></summary>
 
 ```javascript
 const discord_notify = true
@@ -116,9 +144,9 @@ const discordWebhook = "https://discord.com/api/webhooks/1050000000000000060/6aX
 
 2. **myDiscordID** - Введите свой user ID от Discord.
 
-   Если вы хотите, чтобы вас уведомляли о сборе наград, то скопируйте свой ID Discord, который выглядит как "23456789012345678", и вставьте его в "кавычки".\
+   Если вы хотите получать упоминание при неудачном сборе наград, скопируйте свой ID Discord, который выглядит как "23456789012345678", и вставьте его в "кавычки".\
    Вы можете обратиться к [этой статье](https://support.discord.com/hc/en-us/articles/206346498), чтобы найти свой ID Discord.\
-   Если вы не хотите, чтобы вас уведомляли, оставьте "кавычки" пустыми.
+   Если вам не нужны упоминания, оставьте "кавычки" пустыми.
 
 3. **discordWebhook** - Введите вебхук Discord для канала сервера для отправки уведомления.
 
@@ -129,7 +157,7 @@ const discordWebhook = "https://discord.com/api/webhooks/1050000000000000060/6aX
 </details>
 
 <details>
-<summary><b>Настройка уведомлений Telegram (толлько для <a href="https://github.com/canaria3406/hoyolab-auto-sign/blob/main/src/main-telegram.gs">Telegram версии</a>)</b></summary>
+<summary><b>Настройка уведомлений Telegram (только для <a href="https://github.com/canaria3406/hoyolab-auto-sign/blob/main/src/main-telegram_ru-ru.gs">Telegram версии</a>)</b></summary>
 
 ```javascript
 const telegram_notify = true
@@ -144,7 +172,7 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 
 2. **myTelegramID** - Введите свой Telegram ID.
 
-   Используйте команду `/getid`, чтобы найти свой идентификатор пользователя Telegram, отправив сообщение \[@IDBot\].(https://t.me/myidbot ).).
+   Используйте команду `/getid`, чтобы найти свой идентификатор пользователя Telegram, отправив сообщение [@IDBot](https://t.me/myidbot).
    Скопируйте свой ID Telegram, который выглядит как "123456780", и вставьте его в "кавычки".
 
 3. **telegramBotToken** - Введите свой токен Telegram-бота.
@@ -159,7 +187,7 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 ## Примеры
 
 Если процесс автоматического сбора наград завершится успешно, будет отправлено сообщение "OK".\
-Если вы уже собрали награды сегодня, будет отправлено сообщение "Traveler/Trailblazer/Captain, you've already checked in today".
+Если вы уже собрали награды сегодня, будет отправлено сообщение "Награда за сегодня уже получена".
 
 <details>
 <summary><b>Один аккаунт HoYoLAB с уведомлением в Discord.</b></summary>
@@ -169,7 +197,7 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 ```javascript
 const profiles = [
   {
-    token: "account_mid_v2=123xyzabcd_hi; account_id_v2=26XXXXX20; ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltmid_v2=123xyzabcd_hi; ltuid_v2=26XXXXX20;",
+    token: "ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltuid_v2=26XXXXX20;",
     genshin: true,
     honkai_star_rail: true,
     accountName: "HuTao"
@@ -193,12 +221,12 @@ const discordWebhook = "https://discord.com/api/webhooks/10xxxxxxxxxxxxxxx60/6aX
 ```javascript
 const profiles = [
   {
-    token: "account_mid_v2=123xyzabcd_hi; account_id_v2=26XXXXX20; ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltmid_v2=123xyzabcd_hi; ltuid_v2=26XXXXX20;",
+    token: "ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltuid_v2=26XXXXX20;",
     genshin: true,
     accountName: "accountA"
   },
   {
-    token: "account_mid_v2=456qwertyu_hi; account_id_v2=28XXXXX42; ltoken_v2=v2_GENSHINXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX5566; ltmid_v2=456qwertyu_hi; ltuid_v2=28XXXXX42;",
+    token: "ltoken_v2=v2_CANARIAXXXXXXXXXXXXXXXXXXXXXXXXXXXX3406; ltuid_v2=26XXXXX20;",
     honkai_3: true,
     accountName: "accountB"
   }
@@ -215,9 +243,12 @@ const telegramBotToken = "6XXXXXXXXX:AAAAAAAAAAXXXXXXXXXX8888888888Peko"
 
 ## Журнал изменений
 
-2022-12-30 Проект запущен.
-2023-04-27 Добавлена поддержка Honkai Impact 3rd и Honkai: Star Rail.
-2023-04-27 Добавлен переключатель для уведомления Discord.
-2023-05-12 Обновление процесса gettoken[#2](https://github.com/canaria3406/hoyolab-auto-sign/pull/2).
-2023-05-12 Добавлена поддержка уведомлений Telegram[#3](https://github.com/canaria3406/hoyolab-auto-sign/pull/3).
-2023-05-13 Поддержка нескольких учетных записей HoYoLAB[#4](https://github.com/canaria3406/hoyolab-auto-sign/pull/4)
+2022-12-30 Проект запущен.\
+2023-04-27 Добавлена поддержка Honkai Impact 3rd и Honkai: Star Rail.\
+2023-04-27 Добавлен переключатель для уведомления Discord.\
+2023-05-12 Обновление процесса gettoken. [#2](https://github.com/canaria3406/hoyolab-auto-sign/pull/2)\
+2023-05-12 Добавлена поддержка уведомлений Telegram. [#3](https://github.com/canaria3406/hoyolab-auto-sign/pull/3)\
+2023-05-13 Поддержка нескольких учетных записей HoYoLAB. [#4](https://github.com/canaria3406/hoyolab-auto-sign/pull/4)\
+2024-07-10 Добавлена поддержка Zenless Zone Zero и Tears of Themis. [#45](https://github.com/canaria3406/hoyolab-auto-sign/pull/45)\
+2024-11-21 Исправлен сбор наград в Zenless Zone Zero, добавлены отдельные заголовки запросов для каждой игры. [#55](https://github.com/canaria3406/hoyolab-auto-sign/pull/55)\
+2026-12-19 Добавлены Petit Planet, выбор сервера для Tears of Themis, скрипты Discord и Telegram на шести языках. [#64](https://github.com/canaria3406/hoyolab-auto-sign/pull/64)
