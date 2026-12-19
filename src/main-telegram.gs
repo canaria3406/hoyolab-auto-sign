@@ -5,7 +5,9 @@ const profiles = [
     honkai_star_rail: true,
     honkai_3: false,
     tears_of_themis: false,
+    tears_of_themis_server: "global",
     zenless_zone_zero: false,
+    petit_planet: false,
     accountName: "YOUR NICKNAME"
   }
 ];
@@ -14,119 +16,125 @@ const telegram_notify = true
 const myTelegramID = "1XXXXXXX0"
 const telegramBotToken = ""
 
-/** The above is the config. Please refer to the instructions on https://github.com/canaria3406/hoyolab-auto-sign/ for configuration. **/
+/** The above is the config. Please refer to the instructions on https://github.com/canaria3406/hoyolab-auto-sign for configuration. **/
 /** The following is the script code. Please DO NOT modify. **/
 
-const urlDict = {
-  Genshin: 'https://sg-hk4e-api.hoyolab.com/event/sol/sign?lang=en-us&act_id=e202102251931481',
-  Star_Rail: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?lang=en-us&act_id=e202303301540311',
-  Honkai_3: 'https://sg-public-api.hoyolab.com/event/mani/sign?lang=en-us&act_id=e202110291205111',
-  Tears_of_Themis: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?lang=en-us&act_id=e202308141137581',
-  Zenless_Zone_Zero: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign?lang=en-us&act_id=e202406031448091'
+// key, name, host, path, act_id, signgame, server
+const games = [
+  ["genshin", "Genshin Impact", "sg-hk4e-api", "sol", "e202102251931481", "hk4e"],
+  ["honkai_star_rail", "Honkai: Star Rail", "sg-public-api", "luna/os", "e202303301540311", "hkrpg"],
+  ["honkai_3", "Honkai Impact 3rd", "sg-public-api", "mani", "e202110291205111", "bh3"],
+  ["tears_of_themis", "Tears of Themis (Global)", "sg-public-api", "luna/nxx/os", "e202202281857121", "nxx", "global"],
+  ["tears_of_themis", "Tears of Themis (TW)", "sg-public-api", "luna/os", "e202308141137581", "", "tw"],
+  ["zenless_zone_zero", "Zenless Zone Zero", "sg-public-api", "luna/zzz/os", "e202406031448091", "zzz"],
+  ["petit_planet", "Petit Planet", "sg-act-public-api", "luna/hyg/os", "e202611201450041", "hyg"]
+];
+const signHeaders = {
+  "Accept": "application/json, text/plain, */*",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
+  "Origin": "https://act.hoyolab.com",
+  "Referer": "https://act.hoyolab.com/",
+  "x-rpc-client_type": "4",
+  "x-rpc-app_version": "2.34.1"
+};
+const messages = {
+  offline: "Connection failed", invalid: "Unexpected response", duplicate: "Traveler/Trailblazer/Captain, you've already checked in today",
+  captcha: "CAPTCHA required. Check in manually.", login: "Check login, activity ID and game headers.", role: "No character found. Check the server.",
+  malformed: "Malformed request. Check parameters and headers.", cookie: "Invalid cookies. Sign in again.", ended: "The event has ended."
 };
 
-/** 
-  The below code is written due to the some game(s) requiring a extra header. 
-  More info about it on :  https://github.com/canaria3406/hoyolab-auto-sign/issues/52 
-**/
-const headerDict = {
-  default: {
-    'Accept': 'application/json, text/plain, */*',
-    'Accept-Encoding': 'gzip, deflate, br',
-    'Connection': 'keep-alive',
-    'x-rpc-app_version': '2.34.1',
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36',
-    'x-rpc-client_type': '4',
-    'Referer': 'https://act.hoyolab.com/',
-    'Origin': 'https://act.hoyolab.com',
-  },
-  Genshin: {
-
-  },
-  Star_Rail: {
-
-  },
-  Honkai_3: {
-
-  },
-  Tears_of_Themis: {
-
-  },
-  Zenless_Zone_Zero: {
-    'x-rpc-signgame': 'zzz',
-  }
-}
-
-async function main(){
-  const messages = await Promise.all(profiles.map(autoSignFunction));
-  const hoyolabResp = `${messages.join('\n\n')}`
-
-  if (telegram_notify && telegramBotToken && myTelegramID) {
-    postWebhook(hoyolabResp);
-  }
-}
-
-function autoSignFunction({
-  token,
-  genshin = false,
-  honkai_star_rail = false,
-  honkai_3 = false,
-  tears_of_themis = false,
-  zenless_zone_zero = false,
-  accountName
-}) {
-  const urlsnheaders = [];
-
-  if (genshin) urlsnheaders.push({ url: urlDict.Genshin, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Genshin"]} });
-  if (honkai_star_rail) urlsnheaders.push({ url: urlDict.Star_Rail, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Star_Rail"]} });
-  if (honkai_3) urlsnheaders.push({ url: urlDict.Honkai_3, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Honkai_3"]} });
-  if (tears_of_themis) urlsnheaders.push({ url: urlDict.Tears_of_Themis, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Tears_of_Themis"]} });
-  if (zenless_zone_zero) urlsnheaders.push({ url: urlDict.Zenless_Zone_Zero, headers: { Cookie: token, ...headerDict["default"], ...headerDict["Zenless_Zone_Zero"]} });
-
-  const options = {
-    method: 'POST',
-    muteHttpExceptions: true,
-  };
-
-  let response = `Check-in completed for ${accountName}`;
-
-  var sleepTime = 0
-  const httpResponses = []
-  for (const urlnheaders of urlsnheaders) {
-    Utilities.sleep(sleepTime);
-    httpResponses.push(UrlFetchApp.fetch(urlnheaders.url, { ...options, headers: urlnheaders.headers }));
-    sleepTime = 1000;
-  }
-
-  for (const [i, hoyolabResponse] of httpResponses.entries()) {
-    const responseJson = JSON.parse(hoyolabResponse);
-    const checkInResult = responseJson.message;
-    const gameName = Object.keys(urlDict).find(key => urlDict[key] === urlsnheaders[i].url)?.replace(/_/g, ' ');
-    const bannedCheck = responseJson.data?.gt_result?.is_risk;
-
-    if (bannedCheck) {
-      response += `\n${gameName}: Auto check-in failed due to CAPTCHA blocking.`;
-    } else {
-      response += `\n${gameName}: ${checkInResult}`;
+function main() {
+  const props = PropertiesService.getScriptProperties().getProperties();
+  const batches = [];
+  const errors = new Set();
+  for (const profile of profiles) {
+    const token = cookieValue(profile.token) || (profiles.length === 1 && cookieValue(props.HOYOLAB_TOKEN));
+    if (!token) {
+      errors.add((profile.accountName || 'HoYoLAB') + ': Missing or invalid cookie');
+      continue;
     }
+    const { text, failed } = checkIn(profile, token);
+    console[failed ? 'error' : 'log'](text);
+    let batch = batches[batches.length - 1];
+    if (!batch || batch.text.length + text.length + 2 > 4096) {
+      batch = { text: '' };
+      batches.push(batch);
+    }
+    batch.text += (batch.text ? '\n\n' : '') + text;
   }
-
-  return response;
+  const bot = telegramBotToken || props.telegramBotToken;
+  const chat_id = myTelegramID || props.myTelegramID;
+  const url = 'https://api.telegram.org/bot' + bot + '/sendMessage';
+  for (const batch of batches) {
+    if (!telegram_notify || !bot || !chat_id) break;
+    const payload = { chat_id, text: batch.text };
+    const [status] = post(url, payload);
+    if (status < 200 || status >= 300) errors.add('Notification failed. Check settings.');
+  }
+  if (errors.size) throw new Error([...errors].join('\n'));
 }
 
-function postWebhook(data) {
-  let payload = JSON.stringify({
-    'chat_id': myTelegramID,
-    'text': data,
-    'parse_mode': 'HTML'
-  });
+function cookieValue(value) {
+  if (typeof value !== 'string' || /[\r\n]/.test(value)) return '';
+  // Ignore masked credentials from older examples, including full browser cookies.
+  const sample = /(?:^|;)\s*(?:ltoken|ltuid|account_id)(?:_v2)?\s*=\s*(?:gBx{8,}CY|v2_(?:CANARIA|GENSHIN)x{8,}\d+|\d*x{5,}\d*|YOUR_VALUE|YOUR_ID|你的值)\s*(?:;|$)/i;
+  return sample.test(value) ? '' : value.trim();
+}
 
-  const options = {
-    method: 'POST',
-    contentType: 'application/json',
-    payload: payload,
-    muteHttpExceptions: true
-  };
+function enabled(value) {
+  return value === true || value === 1 || (typeof value === 'string' && /^(true|1)$/i.test(value.trim()));
+}
 
-  UrlFetchApp.fetch('https://api.telegram.org/bot' + telegramBotToken + '/sendMessage', options);
+function checkIn(profile, cookie) {
+  const region = profile.tears_of_themis_server ?? 'global';
+  const account = String(profile.accountName || 'HoYoLAB').replace(/[\r\n]/g, ' ').slice(0, 100);
+  let failed = enabled(profile.tears_of_themis) && !['global', 'tw', 'both'].includes(region);
+  const lines = failed ? ['Invalid Tears of Themis server'] : [];
+  for (const [key, name, host, path, id, signgame, server] of games) {
+    if (!enabled(profile[key]) || (server && region !== 'both' && region !== server)) continue;
+    if (lines.length) Utilities.sleep(1000);
+    const url = 'https://' + host + '.hoyolab.com/event/' + path + '/sign?lang=en-us';
+    const headers = { Cookie: cookie, ...signHeaders };
+    if (signgame) headers['x-rpc-signgame'] = signgame;
+    const query = key === 'petit_planet' ? '' : '&act_id=' + id;
+    const result = classify(...post(url + query, { act_id: id }, headers), messages, cookie);
+    if (result.failed) failed = true;
+    lines.push(name + ': ' + result.text);
+  }
+  return { text: account + '\n' + (lines.join('\n') || 'No games enabled'), failed: failed || !lines.length };
+}
+
+function post(url, data, headers = {}) {
+  try {
+    const res = UrlFetchApp.fetch(url, {
+      method: 'post', headers, contentType: 'application/json', payload: JSON.stringify(data),
+      muteHttpExceptions: true, followRedirects: false
+    });
+    return [res.getResponseCode(), res.getContentText()];
+  } catch { return [0, '']; }
+}
+
+function classify(status, body, messages, cookie) {
+  const fail = text => ({ text, failed: true });
+  if (!status) return fail(messages.offline);
+  if (status !== 200) return fail('HTTP ' + status);
+  let reply;
+  try { reply = JSON.parse(body); } catch { return fail(messages.invalid); }
+  const { retcode, data, message } = reply || {};
+  const risk = value => [true, 1, '1', 'true'].includes(value);
+  if (risk(data?.is_risk) || risk(data?.gt_result?.is_risk) || Number(data?.risk_code || 0)) return fail(messages.captcha);
+  if (retcode === 0) return { text: 'OK', failed: false };
+  if (retcode === -5003) return { text: messages.duplicate, failed: false };
+  if (!Number.isInteger(retcode)) return fail(messages.invalid);
+  const hints = { '-100': messages.login, '-10001': messages.malformed, '-10002': messages.role,
+    '10001': messages.cookie, '-1071': messages.cookie, '-500012': messages.ended };
+  const hint = hints[retcode];
+  const detail = typeof message === 'string' ? message.trim() : '';
+  if (retcode === -500012 && /^(?:活[动動]已[结結]束|(?:the )?event (?:has )?ended)[。.!！]?\s*(?:[（(]-500012[)）])?$/i.test(detail))
+    return fail('HoYoLAB ' + retcode + ' · ' + hint);
+  const secrets = (cookie || '').split(';').map(s => s.slice(s.indexOf('=') + 1).trim());
+  const safe = detail.length <= 120 && !/^(ok|success)$/i.test(detail) &&
+    !/[\x00-\x1f<>@=]|https?:|bearer|token|cookie|authorization|[a-z0-9_-]{24,}/i.test(detail) &&
+    !secrets.some(value => value && (detail === value || (value.length >= 6 && detail.includes(value))));
+  return fail([...new Set(['HoYoLAB ' + retcode, hint, safe && detail].filter(Boolean))].join(' · '));
 }
